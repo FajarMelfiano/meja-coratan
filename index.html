@@ -1,13 +1,13 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meja Coretan — Workspace Catatan</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"><style>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meja Coretan: Workspace Catatan</title><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;background:#f7f2e7;color:#211d16}
 header{position:sticky;top:0;z-index:10;background:#f7f2e7;border-bottom:1px solid #ddd2bd;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-header b{font-size:20px;letter-spacing:-.02em;white-space:nowrap}header div{display:flex;gap:8px}button{font:inherit;cursor:pointer;border:1px solid #211d16;background:#fff;padding:9px 14px;font-weight:700;border-radius:4px}
+header b{font-size:20px;letter-spacing:-.02em;white-space:nowrap}header div{display:flex;gap:8px}button{font:inherit;cursor:pointer;border:1px solid #211d16;background:#fff;padding:12px 16px;min-height:44px;font-weight:700;border-radius:4px}
 .primary{background:#b3261e;color:#fff;border-color:#b3261e}main{max-width:1100px;margin:auto;padding:24px 18px 140px}
 .hero h1{font-size:clamp(34px,7vw,64px);line-height:.95;letter-spacing:-.04em;margin:12px 0}.hero p{font-size:17px;max-width:55ch}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}input,textarea,select{font:inherit;padding:12px;border:1px solid #c9bda2;background:#fff;border-radius:4px;width:100%}
-.tools input{flex:1;min-width:200px}.threads{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.thread{border-radius:999px;padding:7px 12px}.thread.on{background:#211d16;color:#fff}
+.tools input{flex:1;min-width:200px}.threads{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.thread{border-radius:4px;padding:12px 14px;min-height:44px}.thread.on{background:#211d16;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.note{background:#fffdf6;border:1px solid #ddd2bd;border-top:6px solid #b3261e;padding:20px;box-shadow:0 10px 24px rgba(33,29,22,.08);border-radius:4px;transition:transform .25s}
+.note{background:#fffdf6;border:1px solid #ddd2bd;padding:20px;box-shadow:0 10px 24px rgba(33,29,22,.08);border-radius:4px;transition:transform .25s}
 .note:hover{transform:translateY(-3px) rotate(-.3deg)}.note h3{margin:8px 0;font-size:22px}.note p{white-space:pre-wrap;line-height:1.55}
 .meta{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b6252}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .capture{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:20;box-shadow:0 12px 30px rgba(0,0,0,.2)}
@@ -19,7 +19,7 @@ form{display:grid;gap:12px}.empty{padding:40px;border:1px dashed #c9bda2;text-al
 @media(prefers-reduced-motion:reduce){.note{animation:none}}
 </style></head><body>
 <header><b>Meja Coretan</b><div><button id="export">Ekspor Markdown</button> <button class="primary" id="newTop">Catatan baru</button></div></header>
-<main><section class="hero"><div class="meta" id="today"></div><h1 style="font-size:28px">Tumpukan hari ini</h1><p style="margin:4px 0">Garis merah di kiri tiap lembar adalah benangnya: catatan se-benang berbagi garis yang sama, klik chip benang untuk menarik semuanya.</p></section>
+<main><section class="hero"><div class="meta" id="today"></div><h1 style="font-size:28px">Tumpukan hari ini</h1></section>
 <div class="tools"><input id="search" placeholder="Cari catatan, proyek, orang..."><select id="view" style="width:auto"><option value="today">Tumpukan hari ini</option><option value="all">Semua catatan</option><option value="done">Selesai</option><option value="archived">Arsip</option></select></div>
 <div class="threads" id="threads"></div><section class="grid" id="grid"></section></main>
 <button class="capture primary" id="new">+ Tangkap catatan</button>
@@ -28,7 +28,7 @@ form{display:grid;gap:12px}.empty{padding:40px;border:1px dashed #c9bda2;text-al
 const KEY='meja-coratan-v1';let notes=JSON.parse(localStorage.getItem(KEY)||'null')||[
 {id:1,title:'Follow up Markaz Project',body:'Tanya kabar sesudah mudik, tawarkan web katalog harga dan lembar proof.',thread:'Markaz Project',date:'2027-01-06',done:false,archived:false,task:true},
 {id:2,title:'Tes Seleksi AI Camp',body:'Kerjakan sendiri sore sesudah SEAMOLEC dan istirahat.',thread:'AI Camp',date:'2026-12-30',done:false,archived:false,task:true},
-{id:3,title:'Ide workspace catatan',body:'Benang konteks: catatan kembali saat proyek, orang, atau tanggalnya tiba.',thread:'Produk',date:'2026-12-30',done:false,archived:false,task:false}];
+{id:3,title:'Ide workspace catatan',body:'Coba tangkap satu catatan, beri benang proyek dan tanggal, cek muncul di tumpukan.',thread:'Produk',date:'2026-12-30',done:false,archived:false,task:false}];
 let activeThread='',editId=null;const $=id=>document.getElementById(id);
 const save=()=>localStorage.setItem(KEY,JSON.stringify(notes));const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('today').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -39,7 +39,7 @@ document.querySelectorAll('.thread').forEach(b=>b.onclick=()=>{activeThread=b.da
 let list=notes.filter(n=>(!activeThread||n.thread===activeThread)&&(!q||(n.title+n.body+n.thread).toLowerCase().includes(q)));
 if(view==='today')list=list.filter(n=>!n.done&&!n.archived&&(!n.date||n.date<=today));
 if(view==='all')list=list.filter(n=>!n.archived);if(view==='done')list=list.filter(n=>n.done);if(view==='archived')list=list.filter(n=>n.archived);
-$('grid').innerHTML=list.length?list.map(n=>`<article class="note"><div class="meta">${esc(n.thread||'Tanpa benang')}${n.date?' · '+n.date:''}${n.task?' · Tugas':''}</div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="meta">Benang konteks: ${esc(n.thread||'-')} ${n.date?'→ '+esc(n.date):''}</div><div class="actions"><button onclick="toggle(${n.id})">${n.done?'Buka lagi':'Selesai'}</button><button onclick="editNote(${n.id})">Ubah</button><button onclick="archive(${n.id})">${n.archived?'Pulihkan':'Arsip'}</button><button onclick="del(${n.id})">Hapus</button></div></article>`).join(''):'<div class="empty">Tidak ada catatan di tumpukan ini. Tangkap satu.</div>'}
+$('grid').innerHTML=list.length?list.map(n=>`<article class="note"><div class="meta">${esc(n.thread||'Tanpa benang')}${n.date?' · '+n.date:''}${n.task?' · Tugas':''}</div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p><div class="actions"><button onclick="toggle(${n.id})">${n.done?'Buka lagi':'Selesai'}</button><button onclick="editNote(${n.id})">Ubah</button><button onclick="archive(${n.id})">${n.archived?'Pulihkan':'Arsip'}</button><button onclick="del(${n.id})">Hapus</button></div></article>`).join(''):'<div class="empty">Tidak ada catatan di tumpukan ini. Tangkap satu.</div>'}
 window.toggle=id=>{let n=notes.find(x=>x.id===id);n.done=!n.done;render()};
 window.archive=id=>{let n=notes.find(x=>x.id===id);n.archived=!n.archived;render()};
 window.del=id=>{if(confirm('Hapus catatan ini?')){notes=notes.filter(x=>x.id!==id);render()}};
