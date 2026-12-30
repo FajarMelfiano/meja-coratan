@@ -14,9 +14,12 @@ header b{font-size:20px;letter-spacing:-.02em;white-space:nowrap}header div{disp
 dialog{border:1px solid #211d16;background:#fffdf6;max-width:560px;width:calc(100% - 32px);padding:24px}dialog::backdrop{background:rgba(33,29,22,.45)}
 form{display:grid;gap:12px}.empty{padding:40px;border:1px dashed #c9bda2;text-align:center}
 @media(max-width:640px){main{padding-top:12px}.grid{grid-template-columns:1fr}header b{font-size:17px}}
+.note{position:relative}.note::before{content:"";position:absolute;left:-14px;top:0;bottom:0;width:3px;background:#b3261e;border-radius:3px;opacity:.85}
+.note{animation:rise .6s both}@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.note{animation:none}}
 </style></head><body>
 <header><b>Meja Coretan</b><div><button id="export">Ekspor Markdown</button> <button class="primary" id="newTop">Catatan baru</button></div></header>
-<main><section class="hero"><div class="meta" id="today"></div><h1 style="font-size:28px">Tumpukan hari ini</h1></section>
+<main><section class="hero"><div class="meta" id="today"></div><h1 style="font-size:28px">Tumpukan hari ini</h1><p style="margin:4px 0">Garis merah di kiri tiap lembar adalah benangnya: catatan se-benang berbagi garis yang sama, klik chip benang untuk menarik semuanya.</p></section>
 <div class="tools"><input id="search" placeholder="Cari catatan, proyek, orang..."><select id="view" style="width:auto"><option value="today">Tumpukan hari ini</option><option value="all">Semua catatan</option><option value="done">Selesai</option><option value="archived">Arsip</option></select></div>
 <div class="threads" id="threads"></div><section class="grid" id="grid"></section></main>
 <button class="capture primary" id="new">+ Tangkap catatan</button>
